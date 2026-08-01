@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ค้นหาวิธีแยกขยะในชีวิตประจำวัน พร้อมวิธีเตรียมก่อนทิ้งอย่างถูกต้อง">
+  <meta name="theme-color" content="#176b4d">
+  <title>แยกให้ถูก — ค้นหาวิธีทิ้งขยะให้ถูกถัง</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหาหลัก</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="แยกให้ถูก หน้าแรก">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21c4.7-2.7 7-6.4 7-11V5.4L12 3 5 5.4V10c0 4.6 2.3 8.3 7 11Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+        </span>
+        <span>แยกให้ถูก</span>
+      </a>
+      <a class="header-link" href="#bin-guide">จำง่ายใน 4 สี</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="eyebrow"><span aria-hidden="true">●</span> คู่มือแยกขยะใกล้ตัว</div>
+        <h1 id="hero-title">ชิ้นนี้…<span>ทิ้งถังไหนดี?</span></h1>
+        <p class="hero-copy">ค้นหาสิ่งของที่กำลังจะทิ้ง แล้วดูประเภทถัง วิธีเตรียม และข้อควรระวังได้ทันที</p>
+
+        <form class="search-box" id="search-form" role="search" novalidate>
+          <label for="waste-search">ค้นหาชื่อขยะ</label>
+          <div class="search-control">
+            <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.2 16.2 4.3 4.3"/></svg>
+            <input id="waste-search" name="q" type="search" autocomplete="off" placeholder="เช่น ขวดน้ำ ถ่านไฟฉาย เศษอาหาร" aria-describedby="search-help">
+            <button class="clear-button" id="clear-search" type="button" aria-label="ล้างคำค้น" hidden>
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg>
+            </button>
+          </div>
+          <p class="search-help" id="search-help">ลองค้นหา: <button type="button" class="suggestion" data-query="ขวดพลาสติก">ขวดพลาสติก</button><button type="button" class="suggestion" data-query="กล่องนม">กล่องนม</button><button type="button" class="suggestion" data-query="ถ่านไฟฉาย">ถ่านไฟฉาย</button></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="finder section" aria-labelledby="finder-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">ค้นหรือเลือกหมวดหมู่</p>
+            <h2 id="finder-title">ขยะใกล้ตัว แยกได้ไม่ยาก</h2>
+          </div>
+          <p class="result-count" id="result-count" aria-live="polite"></p>
+        </div>
+
+        <div class="filter-list" id="filter-list" role="group" aria-label="กรองตามประเภทขยะ">
+          <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">
+            <span class="filter-dot dot-all" aria-hidden="true"></span>ทั้งหมด
+          </button>
+          <button class="filter-button" type="button" data-filter="organic" aria-pressed="false">
+            <span class="filter-dot dot-organic" aria-hidden="true"></span>ขยะอินทรีย์
+          </button>
+          <button class="filter-button" type="button" data-filter="recycle" aria-pressed="false">
+            <span class="filter-dot dot-recycle" aria-hidden="true"></span>ขยะรีไซเคิล
+          </button>
+          <button class="filter-button" type="button" data-filter="general" aria-pressed="false">
+            <span class="filter-dot dot-general" aria-hidden="true"></span>ขยะทั่วไป
+          </button>
+          <button class="filter-button" type="button" data-filter="hazardous" aria-pressed="false">
+            <span class="filter-dot dot-hazardous" aria-hidden="true"></span>ขยะอันตราย
+          </button>
+        </div>
+
+        <div id="selected-result" class="selected-result" tabindex="-1" hidden></div>
+        <div class="waste-grid" id="waste-grid" aria-live="polite" aria-busy="false"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">?</span>
+          <h3>ยังไม่พบขยะชิ้นนี้</h3>
+          <p>ลองใช้คำที่สั้นลง หรือค้นจากชื่อเรียกอื่น เช่น “ขวดน้ำ”</p>
+          <button class="secondary-button" id="reset-empty" type="button">ดูรายการทั้งหมด</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bin-guide section" id="bin-guide" aria-labelledby="guide-title">
+      <div class="container">
+        <div class="guide-heading">
+          <p class="section-kicker">คู่มือฉบับย่อ</p>
+          <h2 id="guide-title">จำง่ายใน 4 สี</h2>
+          <p>แยกตามประเภทก่อนทิ้ง ช่วยให้ขยะถูกนำไปจัดการได้เหมาะสมขึ้น</p>
+        </div>
+        <div class="bin-grid">
+          <article class="bin-card organic-card">
+            <div class="bin-illustration" aria-hidden="true"><span class="bin-lid"></span><span class="bin-body">01</span></div>
+            <h3>ถังสีเขียว</h3>
+            <p class="bin-type">ขยะอินทรีย์</p>
+            <p>ย่อยสลายได้ เช่น เศษอาหาร เปลือกผลไม้ และใบไม้</p>
+          </article>
+          <article class="bin-card recycle-card">
+            <div class="bin-illustration" aria-hidden="true"><span class="bin-lid"></span><span class="bin-body">02</span></div>
+            <h3>ถังสีเหลือง</h3>
+            <p class="bin-type">ขยะรีไซเคิล</p>
+            <p>นำกลับมาใช้เป็นวัตถุดิบได้ เช่น กระดาษ แก้ว โลหะ และพลาสติกบางชนิด</p>
+          </article>
+          <article class="bin-card general-card">
+            <div class="bin-illustration" aria-hidden="true"><span class="bin-lid"></span><span class="bin-body">03</span></div>
+            <h3>ถังสีน้ำเงิน</h3>
+            <p class="bin-type">ขยะทั่วไป</p>
+            <p>รีไซเคิลยากหรือปนเปื้อน เช่น ซองขนม ทิชชูใช้แล้ว และโฟม</p>
+          </article>
+          <article class="bin-card hazardous-card">
+            <div class="bin-illustration" aria-hidden="true"><span class="bin-lid"></span><span class="bin-body">04</span></div>
+            <h3>ถังสีแดง</h3>
+            <p class="bin-type">ขยะอันตราย</p>
+            <p>มีสารเคมีหรือชิ้นส่วนอันตราย เช่น ถ่านไฟฉาย หลอดไฟ และสเปรย์</p>
+          </article>
+        </div>
+        <aside class="local-note" aria-label="หมายเหตุสำคัญ">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          <p><strong>แต่ละพื้นที่อาจใช้สีถังหรือมีวิธีรับขยะแตกต่างกัน</strong><br>โดยเฉพาะขยะอันตรายและขยะอิเล็กทรอนิกส์ ควรตรวจสอบจุดรับเฉพาะของหน่วยงานท้องถิ่นก่อนนำไปทิ้ง</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>แยกให้ถูก</strong>
+        <p>เริ่มต้นสิ่งแวดล้อมที่ดี จากการทิ้งให้ถูกถัง</p>
+      </div>
+      <a href="#top">กลับขึ้นด้านบน <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript">เว็บไซต์นี้ต้องเปิดใช้งาน JavaScript เพื่อค้นหาและแสดงข้อมูลขยะ</p></noscript>
+  <script src="js/waste-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
